@@ -1,0 +1,20 @@
+checkpoints/
+
+# Training data
+data/acquired/
+data/raw/
+data/processed/
+data/filtered/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training bundles
+vector_training_bundle.zip
+
+# Checkpoints
+checkpoints/
+vector-studio-n8n-style-redesign.tar.gz
+*.backup
+*.backup

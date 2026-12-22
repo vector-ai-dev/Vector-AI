@@ -1,0 +1,18 @@
+{
+  "requested_vocab_size": 8000,
+  "actual_vocab_size": 8000,
+  "training_file": "data/filtered/train.jsonl",
+  "validation_used": false,
+  "special_token_ids": {
+    "<|unk|>": 0,
+    "<|pad|>": 1,
+    "<|user|>": 2,
+    "<|assistant|>": 3,
+    "<|system|>": 4,
+    "<|end_turn|>": 5,
+    "<|end_conversation|>": 6,
+    "<|tool_call|>": 7,
+    "<|tool_result|>": 8
+  },
+  "tokenizer_type": "byte-level-bpe"
+}

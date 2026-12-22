@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#303234">
+  <title>VECTOR Studio</title>
+  <link rel="stylesheet" href="/studio-assets/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">V</div><span class="brand-name">VECTOR</span><span class="studio-label">STUDIO</span>
+    </div>
+    <button class="new-workflow"><span>＋</span> New workflow</button>
+    <nav>
+      <a class="active" href="#"><span>◈</span> Workflows</a>
+      <a href="#"><span>▦</span> Node library</a>
+      <a href="#"><span>◷</span> History</a>
+      <a href="#"><span>◇</span> Models</a>
+      <a href="#"><span>⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span>Local environment</span><span class="online">Online</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="workflow-title"><span class="crumb">Workflows</span><span class="slash">/</span><strong>Untitled workflow</strong></div>
+      <div class="editor-switch"><button class="switch-active">Editor</button><button>Executions</button></div>
+      <div class="top-actions"><span class="save-status">All changes saved</span><button class="secondary">Share</button><button class="primary" id="save-button">Save</button><button class="icon-button" aria-label="More">···</button></div>
+    </header>
+
+    <section class="workspace">
+      <div class="canvas" id="canvas">
+        <div class="canvas-world" id="canvas-world">
+          <div class="canvas-grid"></div>
+          <div class="node start-node" data-node="start"><div class="node-heading"><span class="node-icon">▶</span><span>TRIGGER</span></div><h3>Start</h3><p>Workflow entry point</p><div class="node-port output"></div></div>
+          <div class="node agent-node" data-node="agent"><div class="node-heading"><span class="node-icon agent-icon">✳</span><span>AI AGENT</span><span class="node-badge">READY</span></div><h3>VECTOR Agent</h3><p>Understand and execute tasks</p><div class="node-tools"><span>⌕ Search files</span><span>▤ Read &amp; edit</span><span>⌘ Run tests</span></div><div class="node-port input"></div><div class="node-port output"></div></div>
+          <div class="node end-node" data-node="end"><div class="node-heading"><span class="node-icon">✓</span><span>OUTPUT</span></div><h3>Result</h3><p>Workflow completed</p><div class="node-port input"></div></div>
+          <svg class="connections" id="connections"></svg>
+        </div>
+
+        <div class="canvas-top-controls">
+          <div class="canvas-context"><span class="context-dot"></span><span>Untitled workflow</span><span class="context-divider">·</span><span>Draft</span></div>
+          <button id="add-node" class="add-node-button">＋</button>
+        </div>
+        <div class="canvas-bottom-controls">
+          <div class="canvas-tools">
+            <button title="Fit view">⛶</button><button id="zoom-in" title="Zoom in">⌕＋</button><button id="zoom-out" title="Zoom out">⌕−</button><button title="Reset view">↶</button><button title="Select">↖</button>
+          </div>
+          <div class="canvas-zoom"><span id="zoom-level">100%</span></div>
+          <button id="run-workflow" class="run-button">▶ <span>Execute workflow</span></button>
+        </div>
+      </div>
+
+      <section class="bottom-panel">
+        <div class="chat-pane">
+          <div class="pane-heading"><strong>Chat</strong><span class="session-label">VECTOR assistant</span><button class="pane-menu">···</button></div>
+          <div class="chat-panel" id="chat-panel">
+            <div class="welcome-message"><strong>What should we build?</strong><p>Describe a task and VECTOR will help you work on it.</p></div>
+            <form id="chat-form"><input id="chat-input" placeholder="Type a message, or press ↑ for previous one" autocomplete="off"><button type="submit" aria-label="Send">➤</button></form>
+          </div>
+        </div>
+        <div class="execution-pane">
+          <div class="pane-heading"><strong>Latest execution</strong><span class="session-label">Execution details</span><button class="pane-menu">×</button></div>
+          <div class="execution-body">
+            <div class="execution-list"><div class="execution-empty">No execution selected</div></div>
+            <div class="logs-panel" id="execution-logs"><p>Run a workflow to see execution events and node output here.</p></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<aside class="properties" id="properties-panel">
+  <div class="properties-head"><div><span class="property-eyebrow">NODE CONFIGURATION</span><h3>Properties</h3></div><button id="close-properties" aria-label="Close">×</button></div>
+  <p class="property-hint">Select a workflow node to configure it.</p>
+  <div id="property-content"><div class="empty-properties">No node selected</div></div>
+</aside>
+
+<div id="node-library" class="node-library-overlay" hidden aria-hidden="true">
+  <section class="node-library-panel">
+    <header class="node-library-header"><div><span class="library-eyebrow">VECTOR STUDIO</span><h2>Node Library</h2><p>Choose a component for your workflow.</p></div><button id="close-node-library" class="library-close" aria-label="Close">×</button></header>
+    <div class="library-category">WORKFLOW</div>
+    <button class="library-node" data-create-node="trigger"><span class="library-icon trigger-color">▶</span><span><strong>Trigger</strong><small>Starts a workflow.</small></span><span class="library-plus">＋</span></button>
+    <button class="library-node" data-create-node="agent"><span class="library-icon agent-color">✳</span><span><strong>AI Agent</strong><small>Processes tasks and uses tools.</small></span><span class="library-plus">＋</span></button>
+    <button class="library-node" data-create-node="output"><span class="library-icon output-color">✓</span><span><strong>Output</strong><small>Returns the workflow result.</small></span><span class="library-plus">＋</span></button>
+    <footer class="library-footer">VECTOR · Custom workflow components</footer>
+  </section>
+</div>
+<script type="module" src="/studio-assets/app.js"></script>
+</body>
+</html>
